@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade Calculator</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        .container{
+            width: 400px;
+            margin: auto;
+            margin-top: 30px;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+        }
+
+        table{
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        table,th,td{
+            border: 1px solid black;
+        }
+
+        th,td{
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Grade Calculator</h2>
+
+Student Name
+
+<input type="text" id="name">
+
+Subject 1
+<input type="number" id="m1">
+
+Subject 2
+<input type="number" id="m2">
+
+Subject 3
+<input type="number" id="m3">
+
+Subject 4
+<input type="number" id="m4">
+
+Subject 5
+<input type="number" id="m5">
+
+<button onclick="calculateGrade()">Calculate</button>
+
+<table id="result" style="display:none;">
+
+<tr>
+<th>Name</th>
+<th>Total</th>
+<th>Percentage</th>
+<th>Grade</th>
+</tr>
+
+<tr>
+<td id="rname"></td>
+<td id="rtotal"></td>
+<td id="rpercent"></td>
+<td id="rgrade"></td>
+</tr>
+
+</table>
+
+</div>
+
+<script>
+
+function calculateGrade(){
+
+    let name = document.getElementById("name").value;
+
+    let m1 = Number(document.getElementById("m1").value);
+    let m2 = Number(document.getElementById("m2").value);
+    let m3 = Number(document.getElementById("m3").value);
+    let m4 = Number(document.getElementById("m4").value);
+    let m5 = Number(document.getElementById("m5").value);
+
+    if(name==""){
+        alert("Enter Student Name");
+        return;
+    }
+
+    if(m1<0 || m1>100 ||
+       m2<0 || m2>100 ||
+       m3<0 || m3>100 ||
+       m4<0 || m4>100 ||
+       m5<0 || m5>100)
+    {
+        alert("Marks should be between 0 and 100");
+        return;
+    }
+
+    let total = m1+m2+m3+m4+m5;
+
+    let percentage = total/5;
+
+    let grade;
+
+    if(percentage>=80)
+        grade="A";
+    else if(percentage>=60)
+        grade="B";
+    else if(percentage>=40)
+        grade="C";
+    else if(percentage>=35)
+        grade="D";
+    else
+        grade="Fail";
+
+    document.getElementById("rname").innerHTML = name;
+
+    document.getElementById("rtotal").innerHTML = total;
+
+    document.getElementById("rpercent").innerHTML = percentage + "%";
+
+    document.getElementById("rgrade").innerHTML = grade;
+
+    document.getElementById("result").style.display="table";
+
+}
+
+</script>
+
+</body>
+</html>

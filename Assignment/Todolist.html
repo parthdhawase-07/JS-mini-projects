@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align: center;
+            background: #f2f2f2;
+            margin-top: 50px;
+        }
+
+        input{
+            padding: 10px;
+            width: 250px;
+        }
+
+        button{
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        li{
+            list-style: none;
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 400px;
+            border-radius: 5px;
+        }
+
+        .completed{
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>To-Do List</h2>
+
+<input type="text" id="taskInput" placeholder="Enter Task">
+
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+displayTasks();
+
+function addTask(){
+
+    let task = document.getElementById("taskInput").value;
+
+    if(task=="")
+    {
+        alert("Enter a task");
+        return;
+    }
+
+    tasks.push({
+        text: task,
+        completed: false
+    });
+
+    saveTasks();
+
+    document.getElementById("taskInput").value = "";
+
+    displayTasks();
+}
+
+function displayTasks(){
+
+    let list = document.getElementById("taskList");
+
+    list.innerHTML = "";
+
+    for(let i=0; i<tasks.length; i++)
+    {
+        let li = document.createElement("li");
+
+        if(tasks[i].completed)
+            li.classList.add("completed");
+
+        li.innerHTML =
+        tasks[i].text +
+
+        `<br>
+
+        <button onclick="completeTask(${i})">Complete</button>
+
+        <button onclick="editTask(${i})"
+        ${tasks[i].completed ? "disabled" : ""}>
+        Edit
+        </button>
+
+        <button onclick="deleteTask(${i})">Delete</button>`;
+
+        list.appendChild(li);
+    }
+
+}
+
+function completeTask(index){
+
+    tasks[index].completed = !tasks[index].completed;
+
+    saveTasks();
+
+    displayTasks();
+
+}
+
+function editTask(index){
+
+    if(tasks[index].completed){
+        alert("Completed tasks cannot be edited.");
+        return;
+    }
+
+    let newTask = prompt("Edit Task", tasks[index].text);
+
+    if(newTask != null && newTask != "")
+    {
+        tasks[index].text = newTask;
+
+        saveTasks();
+
+        displayTasks();
+    }
+
+}
+
+function deleteTask(index){
+
+    tasks.splice(index,1);
+
+    saveTasks();
+
+    displayTasks();
+
+}
+
+function saveTasks(){
+
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Calculator</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        .container{
+            width: 350px;
+            margin: auto;
+            margin-top: 50px;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid black;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        input{
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+        }
+
+        p{
+            font-size: 18px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Salary Calculator</h2>
+
+Employee Name
+
+<input type="text" id="name">
+
+Basic Salary
+
+<input type="number" id="salary">
+
+<button onclick="calculateSalary()">Calculate Salary</button>
+
+<hr>
+
+<p id="employee"></p>
+
+<p id="basic"></p>
+
+<p id="hra"></p>
+
+<p id="da"></p>
+
+<p id="pf"></p>
+
+<p id="gross"></p>
+
+<p id="net"></p>
+
+</div>
+
+<script>
+
+function calculateSalary(){
+
+    let name = document.getElementById("name").value;
+
+    let salary = Number(document.getElementById("salary").value);
+
+    if(name=="" || salary<=0)
+    {
+        alert("Enter valid details");
+        return;
+    }
+
+    let hra = salary * 0.20;
+
+    let da = salary * 0.15;
+
+    let pf = salary * 0.12;
+
+    let gross = salary + hra + da;
+
+    let net = gross - pf;
+
+    document.getElementById("employee").innerHTML = "Employee : " + name;
+
+    document.getElementById("basic").innerHTML = "Basic Salary : ₹" + salary;
+
+    document.getElementById("hra").innerHTML = "HRA (20%) : ₹" + hra;
+
+    document.getElementById("da").innerHTML = "DA (15%) : ₹" + da;
+
+    document.getElementById("pf").innerHTML = "PF (12%) : ₹" + pf;
+
+    document.getElementById("gross").innerHTML = "Gross Salary : ₹" + gross;
+
+    document.getElementById("net").innerHTML = "Net Salary : ₹" + net;
+
+}
+
+</script>
+
+</body>
+</html>

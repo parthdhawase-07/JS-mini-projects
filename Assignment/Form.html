@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background-color: lightgray;
+        }
+
+        form{
+            background-color: white;
+            width: 350px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input,select{
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button{
+            width: 100%;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2 align="center">Student Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Full Name
+    <input type="text" id="name">
+
+    Email
+    <input type="text" id="email">
+
+    Mobile Number
+    <input type="text" id="mobile">
+
+    Password
+    <input type="password" id="password">
+
+    Confirm Password
+    <input type="password" id="confirm">
+
+    Gender <br><br>
+
+    <input type="radio" name="gender" id="male" value="Male" style="width:auto;"> Male
+
+    <input type="radio" name="gender" id="female" value="Female" style="width:auto;"> Female
+
+    <br><br>
+
+    City
+
+    <select id="city">
+        <option value="">Select City</option>
+        <option>Akola</option>
+        <option>Amravati</option>
+        <option>Nagpur</option>
+        <option>Pune</option>
+    </select>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<script>
+
+function validateForm(){
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let mobile = document.getElementById("mobile").value;
+    let password = document.getElementById("password").value;
+    let confirm = document.getElementById("confirm").value;
+    let city = document.getElementById("city").value;
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    let mobilePattern = /^[0-9]{10}$/;
+
+    if(name==""){
+        alert("Enter Full Name");
+        return false;
+    }
+
+    if(email==""){
+        alert("Enter Email");
+        return false;
+    }
+
+    if(!emailPattern.test(email)){
+        alert("Invalid Email");
+        return false;
+    }
+
+    if(!mobilePattern.test(mobile)){
+        alert("Mobile Number must be 10 digits");
+        return false;
+    }
+
+    if(password.length < 8){
+        alert("Password must be at least 8 characters");
+        return false;
+    }
+
+    if(password != confirm){
+        alert("Passwords do not match");
+        return false;
+    }
+
+    if(!document.getElementById("male").checked &&
+       !document.getElementById("female").checked){
+        alert("Select Gender");
+        return false;
+    }
+
+    if(city==""){
+        alert("Select City");
+        return false;
+    }
+
+    alert("Registration Successful!");
+
+    return false;
+
+}
+
+</script>
+
+</body>
+</html>
